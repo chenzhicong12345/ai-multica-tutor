@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="家教学生撮合平台 - 快速找到优质家教老师">
+    <title>登录 - 家教撮合平台</title>
+
+    <!-- Google Fonts: Noto Sans SC for Chinese -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== CSS Variables (Design Tokens) ===== */
+        :root {
+            --color-primary: #2563EB;
+            --color-primary-hover: #1D4ED8;
+            --color-secondary: #3B82F6;
+            --color-cta: #F97316;
+            --color-cta-hover: #EA580C;
+            --color-background: #F8FAFC;
+            --color-surface: #FFFFFF;
+            --color-text: #1E293B;
+            --color-text-secondary: #64748B;
+            --color-text-muted: #94A3B8;
+            --color-border: #E2E8F0;
+            --color-error: #EF4444;
+            --color-success: #22C55E;
+
+            --font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-2xl: 48px;
+
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+
+            --transition-fast: 150ms ease;
+            --transition-normal: 200ms ease;
+
+            --touch-target-min: 44px;
+        }
+
+        /* ===== Base Styles ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-md);
+        }
+
+        /* ===== Container ===== */
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+        }
+
+        /* ===== Header ===== */
+        .login-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .login-logo {
+            width: 64px;
+            height: 64px;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .login-logo svg {
+            width: 100%;
+            height: 100%;
+            color: var(--color-primary);
+        }
+
+        .login-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .login-subtitle {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--color-text-secondary);
+        }
+
+        /* ===== Form ===== */
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+
+        /* ===== Input Group ===== */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .input-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .input-required {
+            color: var(--color-error);
+            margin-left: 2px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-field {
+            width: 100%;
+            height: var(--touch-target-min);
+            padding: var(--spacing-sm) var(--spacing-md);
+            font-size: 16px;
+            font-family: var(--font-family);
+            color: var(--color-text);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            outline: none;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .input-field:hover {
+            border-color: var(--color-secondary);
+        }
+
+        .input-field:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .input-field::placeholder {
+            color: var(--color-text-muted);
+        }
+
+        .input-field.error {
+            border-color: var(--color-error);
+        }
+
+        .input-field.error:focus {
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        /* ===== Phone Input with Prefix ===== */
+        .phone-input-wrapper {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .phone-prefix {
+            height: var(--touch-target-min);
+            padding: var(--spacing-sm) var(--spacing-md);
+            font-size: 16px;
+            font-family: var(--font-family);
+            color: var(--color-text-secondary);
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .phone-input {
+            flex: 1;
+        }
+
+        /* ===== Verification Code ===== */
+        .code-input-wrapper {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .code-input {
+            flex: 1;
+        }
+
+        .code-btn {
+            height: var(--touch-target-min);
+            padding: var(--spacing-sm) var(--spacing-md);
+            font-size: 14px;
+            font-weight: 500;
+            font-family: var(--font-family);
+            color: var(--color-primary);
+            background: transparent;
+            border: 1px solid var(--color-primary);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+            min-width: 100px;
+        }
+
+        .code-btn:hover:not(:disabled) {
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .code-btn:disabled {
+            color: var(--color-text-muted);
+            border-color: var(--color-border);
+            cursor: not-allowed;
+        }
+
+        /* ===== Error Message ===== */
+        .input-error {
+            font-size: 12px;
+            color: var(--color-error);
+            display: none;
+        }
+
+        .input-error.visible {
+            display: block;
+        }
+
+        /* ===== Helper Text ===== */
+        .input-helper {
+            font-size: 12px;
+            color: var(--color-text-muted);
+        }
+
+        /* ===== Primary Button ===== */
+        .btn-primary {
+            width: 100%;
+            height: var(--touch-target-min);
+            padding: var(--spacing-sm) var(--spacing-md);
+            font-size: 16px;
+            font-weight: 500;
+            font-family: var(--font-family);
+            color: var(--color-surface);
+            background: var(--color-primary);
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: background var(--transition-fast), transform var(--transition-fast);
+            position: relative;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--color-primary-hover);
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        .btn-primary:disabled {
+            background: var(--color-text-muted);
+            cursor: not-allowed;
+        }
+
+        .btn-primary.loading {
+            color: transparent;
+        }
+
+        .btn-spinner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--color-surface);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+
+        .btn-primary.loading .btn-spinner {
+            display: block;
+        }
+
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* ===== Divider ===== */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: var(--color-border);
+        }
+
+        .divider-text {
+            font-size: 12px;
+            color: var(--color-text-muted);
+        }
+
+        /* ===== WeChat Button ===== */
+        .btn-wechat {
+            width: 100%;
+            height: var(--touch-target-min);
+            padding: var(--spacing-sm) var(--spacing-md);
+            font-size: 16px;
+            font-weight: 500;
+            font-family: var(--font-family);
+            color: var(--color-surface);
+            background: #07C160;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: background var(--transition-fast), transform var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+        }
+
+        .btn-wechat:hover {
+            background: #06AD56;
+        }
+
+        .btn-wechat:active {
+            transform: scale(0.98);
+        }
+
+        .btn-wechat:focus-visible {
+            outline: 2px solid #07C160;
+            outline-offset: 2px;
+        }
+
+        .btn-wechat svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* ===== Footer Links ===== */
+        .login-footer {
+            margin-top: var(--spacing-xl);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: var(--color-text-muted);
+        }
+
+        .footer-link {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-link:hover {
+            color: var(--color-primary-hover);
+        }
+
+        /* ===== Toast ===== */
+        .toast {
+            position: fixed;
+            top: var(--spacing-lg);
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            padding: var(--spacing-sm) var(--spacing-lg);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-surface);
+            background: var(--color-text);
+            border-radius: var(--radius-md);
+            opacity: 0;
+            transition: transform 300ms ease, opacity 300ms ease;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .toast.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: var(--color-success);
+        }
+
+        .toast.error {
+            background: var(--color-error);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 375px) {
+            .login-container {
+                padding: var(--spacing-lg);
+            }
+
+            .login-title {
+                font-size: 20px;
+            }
+
+            .code-btn {
+                min-width: 90px;
+                font-size: 12px;
+            }
+        }
+
+        /* ===== Reduced Motion ===== */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition-duration: 0ms !important;
+                animation-duration: 0ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    <main class="login-container" role="main">
+        <!-- Header -->
+        <header class="login-header">
+            <!-- Logo SVG -->
+            <div class="login-logo" aria-label="家教撮合平台Logo">
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="30" fill="currentColor" opacity="0.1"/>
+                    <path d="M32 16C23.16 16 16 23.16 16 32s7.16 16 16 16 16-7.16 16-16-7.16-16-16-16zm0 28c-6.63 0-12-5.37-12-12s5.37-12 12-12 12 5.37 12 12-5.37 12-12 12z" fill="currentColor"/>
+                    <path d="M32 24v8l6 4" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M44 20l4-4M20 44l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h1 class="login-title">家教撮合平台</h1>
+            <p class="login-subtitle">快速找到优质家教老师</p>
+        </header>
+
+        <!-- Login Form -->
+        <form class="login-form" id="loginForm" aria-label="登录表单">
+            <!-- Phone Number -->
+            <div class="input-group">
+                <label class="input-label" for="phone">
+                    手机号<span class="input-required">*</span>
+                </label>
+                <div class="phone-input-wrapper">
+                    <span class="phone-prefix">+86</span>
+                    <input
+                        type="tel"
+                        id="phone"
+                        class="input-field phone-input"
+                        placeholder="请输入手机号"
+                        maxlength="11"
+                        autocomplete="tel"
+                        aria-describedby="phoneError phoneHelper"
+                        required
+                    >
+                </div>
+                <span class="input-error" id="phoneError" role="alert">请输入正确的手机号</span>
+                <span class="input-helper" id="phoneHelper">用于接收验证码和登录</span>
+            </div>
+
+            <!-- Verification Code -->
+            <div class="input-group">
+                <label class="input-label" for="code">
+                    验证码<span class="input-required">*</span>
+                </label>
+                <div class="code-input-wrapper">
+                    <input
+                        type="text"
+                        id="code"
+                        class="input-field code-input"
+                        placeholder="请输入验证码"
+                        maxlength="6"
+                        autocomplete="one-time-code"
+                        aria-describedby="codeError"
+                        required
+                    >
+                    <button
+                        type="button"
+                        class="code-btn"
+                        id="sendCodeBtn"
+                        aria-label="发送验证码"
+                    >
+                        获取验证码
+                    </button>
+                </div>
+                <span class="input-error" id="codeError" role="alert">请输入验证码</span>
+            </div>
+
+            <!-- Submit Button -->
+            <button
+                type="submit"
+                class="btn-primary"
+                id="submitBtn"
+                aria-label="登录"
+            >
+                <span class="btn-spinner"></span>
+                登录
+            </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="divider" role="separator">
+            <div class="divider-line"></div>
+            <span class="divider-text">其他登录方式</span>
+            <div class="divider-line"></div>
+        </div>
+
+        <!-- WeChat Login -->
+        <button
+            type="button"
+            class="btn-wechat"
+            id="wechatBtn"
+            aria-label="微信一键登录"
+        >
+            <!-- WeChat Icon SVG -->
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.6c0 2.172 1.112 4.119 3.082 5.518l-.66 2.223a.48.48 0 00.723.528l2.565-1.416c.89.192 1.815.288 2.681.288 4.8 0 8.691-3.288 8.691-7.412 0-4.124-3.891-7.412-8.691-7.412zm-2.51 5.94a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm5.02 0a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4z"/>
+                <path d="M23.938 14.494c0-3.468-3.288-6.238-7.344-6.238-.54 0-1.08.048-1.62.144.216.768.336 1.584.336 2.4 0 4.656-4.128 8.452-9.312 8.452-.144 0-.288-.004-.432-.012 1.296 2.304 4.32 3.864 7.848 3.864.648 0 1.296-.048 1.944-.144l2.4 1.32a.36.36 0 00.54-.396l-.504-1.704c1.608-1.104 2.64-2.832 2.64-4.776zm-5.16-1.896a.96.96 0 110-1.92.96.96 0 010 1.92zm4.8 0a.96.96 0 110-1.92.96.96 0 010 1.92z"/>
+            </svg>
+            微信一键登录
+        </button>
+
+        <!-- Footer -->
+        <footer class="login-footer">
+            <p class="footer-text">
+                登录即表示同意
+                <a href="#" class="footer-link">用户协议</a>
+                和
+                <a href="#" class="footer-link">隐私政策</a>
+            </p>
+            <p class="footer-text">
+                首次登录将自动注册账号
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        // ===== Toast Notification =====
+        function showToast(message, type = 'default') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type;
+            toast.classList.add('visible');
+
+            setTimeout(() => {
+                toast.classList.remove('visible');
+            }, 3000);
+        }
+
+        // ===== Form Elements =====
+        const form = document.getElementById('loginForm');
+        const phoneInput = document.getElementById('phone');
+        const codeInput = document.getElementById('code');
+        const sendCodeBtn = document.getElementById('sendCodeBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const wechatBtn = document.getElementById('wechatBtn');
+        const phoneError = document.getElementById('phoneError');
+        const codeError = document.getElementById('codeError');
+
+        // ===== Validation =====
+        function validatePhone(phone) {
+            return /^1[3-9]\d{9}$/.test(phone);
+        }
+
+        function validateCode(code) {
+            return /^\d{6}$/.test(code);
+        }
+
+        // ===== Phone Input Validation =====
+        phoneInput.addEventListener('blur', () => {
+            const phone = phoneInput.value.trim();
+            if (phone && !validatePhone(phone)) {
+                phoneInput.classList.add('error');
+                phoneError.classList.add('visible');
+            } else {
+                phoneInput.classList.remove('error');
+                phoneError.classList.remove('visible');
+            }
+        });
+
+        phoneInput.addEventListener('input', () => {
+            phoneInput.classList.remove('error');
+            phoneError.classList.remove('visible');
+        });
+
+        // ===== Send Code =====
+        let countdown = 0;
+
+        sendCodeBtn.addEventListener('click', () => {
+            const phone = phoneInput.value.trim();
+
+            if (!phone) {
+                phoneInput.classList.add('error');
+                phoneError.textContent = '请输入手机号';
+                phoneError.classList.add('visible');
+                phoneInput.focus();
+                return;
+            }
+
+            if (!validatePhone(phone)) {
+                phoneInput.classList.add('error');
+                phoneError.textContent = '请输入正确的手机号';
+                phoneError.classList.add('visible');
+                phoneInput.focus();
+                return;
+            }
+
+            // Start countdown
+            countdown = 60;
+            sendCodeBtn.disabled = true;
+            sendCodeBtn.textContent = `${countdown}s`;
+
+            const timer = setInterval(() => {
+                countdown--;
+                if (countdown > 0) {
+                    sendCodeBtn.textContent = `${countdown}s`;
+                } else {
+                    clearInterval(timer);
+                    sendCodeBtn.disabled = false;
+                    sendCodeBtn.textContent = '获取验证码';
+                }
+            }, 1000);
+
+            showToast('验证码已发送', 'success');
+        });
+
+        // ===== Form Submit =====
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const phone = phoneInput.value.trim();
+            const code = codeInput.value.trim();
+
+            // Validate phone
+            if (!phone || !validatePhone(phone)) {
+                phoneInput.classList.add('error');
+                phoneError.textContent = !phone ? '请输入手机号' : '请输入正确的手机号';
+                phoneError.classList.add('visible');
+                phoneInput.focus();
+                return;
+            }
+
+            // Validate code
+            if (!code || !validateCode(code)) {
+                codeInput.classList.add('error');
+                codeError.classList.add('visible');
+                codeInput.focus();
+                return;
+            }
+
+            // Show loading state
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+
+            // Simulate login (in real app, this would be an API call)
+            setTimeout(() => {
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+                showToast('登录成功', 'success');
+
+                // In real app: redirect to home page
+                // window.location.href = '/home';
+            }, 1500);
+        });
+
+        // ===== WeChat Login =====
+        wechatBtn.addEventListener('click', () => {
+            showToast('正在跳转微信登录...', 'default');
+
+            // In real app: initiate WeChat OAuth
+            // wx.miniProgram.navigateTo({ url: '/pages/login/wechat' });
+        });
+
+        // ===== Focus Management =====
+        // Auto-focus phone input on page load
+        phoneInput.focus();
+    </script>
+</body>
+</html>
